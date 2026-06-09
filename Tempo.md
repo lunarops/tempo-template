@@ -72,8 +72,7 @@ Quarterly (team plan) → Weekly (Reviews/) → Daily (Logs/humans/<name>/Daily/
 ## Knowledge boundary
 
 `Knowledge/` is *living* operational knowledge written as work happens. It **links to**, and
-never duplicates, the org's `engineering-playbook` (the polished handbook) and
-`reference-architecture` (canonical architecture).
+never duplicates, your team's engineering handbook and reference architecture.
 
 ## Success criteria
 

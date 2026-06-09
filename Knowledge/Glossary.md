@@ -11,7 +11,7 @@ links:
 Shared vocabulary for tempo. Add terms as they stabilize.
 
 - **tempo** — this vault; the team's curated shared mind.
-- **Dark Factory** — `lunarops/agent-os`, the control plane that turns specs into merged PRs.
+- **Software Factory** — an agent control plane that turns specs into merged PRs.
 - **Promotion** — moving a settled fact from raw memory (claude-mem / `MEMORY.md` / handoff)
   into tempo.
 - **Append vs. curated** — the two write-discipline classes (see `CONTRIBUTING.md`).

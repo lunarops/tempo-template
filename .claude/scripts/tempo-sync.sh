@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # tempo-sync.sh — clone tempo into --dir if absent, else fetch + ff-only refresh to main.
-# Idempotent. Uses ambient git auth.
+# Idempotent. Uses ambient git auth. Set the source with --repo or $TEMPO_REPO.
 set -euo pipefail
 
 dir="${TEMPO_DIR:-$HOME/.tempo}"
-repo="https://github.com/lunarops/tempo.git"
+repo="${TEMPO_REPO:-https://github.com/YOUR_ORG/YOUR_VAULT.git}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --dir)

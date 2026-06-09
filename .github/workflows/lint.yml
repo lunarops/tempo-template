@@ -8,14 +8,14 @@ jobs:
   structure:
     runs-on: lunarops-dev
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: structure-lint
         run: bash .claude/scripts/structure-lint.sh
 
   tests:
     runs-on: lunarops-dev
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Run script tests
         run: |
           bash .claude/tests/tempo-write.test.sh
@@ -27,7 +27,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: lunarops-dev
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - name: report curated changes (advisory)

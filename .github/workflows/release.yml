@@ -16,7 +16,7 @@ jobs:
   release:
     runs-on: lunarops-dev
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - name: Validate scaffold before releasing
@@ -24,7 +24,7 @@ jobs:
       # github-script (first-party, JS) creates the release via the API — no gh CLI needed,
       # so this works on the self-hosted lunarops-dev runner image.
       - name: Create GitHub Release
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const tag = process.env.GITHUB_REF_NAME;

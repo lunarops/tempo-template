@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit",
+      "Write",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(bash .claude/scripts/structure-lint.sh)",
+      "Bash(.claude/scripts/path-class.sh:*)"
+    ]
+  }
+}

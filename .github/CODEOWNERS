@@ -1,0 +1,17 @@
+# Curated paths — review requested on PRs.
+# Append paths (Logs/ Decisions/ Inbox/ Runs/) have NO owner by design.
+/Goals/           @dalekurt
+/Projects/        @dalekurt
+/Knowledge/       @dalekurt
+/Reviews/         @dalekurt
+/Areas/           @dalekurt
+/Agents/          @dalekurt
+/Templates/       @dalekurt
+/Resources/       @dalekurt
+/Tempo.md         @dalekurt
+/README.md        @dalekurt
+/CLAUDE.md        @dalekurt
+/CONTRIBUTING.md  @dalekurt
+/Quarterly*.md    @dalekurt
+/.github/         @dalekurt
+/.claude/         @dalekurt

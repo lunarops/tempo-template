@@ -1,0 +1,12 @@
+# Obsidian per-user config — each human keeps their own
+.obsidian/
+
+# Local Claude settings + contribution patterns (never shared)
+.claude/settings.local.json
+.contribution-lint-patterns
+
+# Upstream staging area (Phase 4 contribution flow)
+.upstream/
+
+# OS cruft
+.DS_Store

@@ -1,0 +1,49 @@
+name: lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  structure:
+    runs-on: lunarops-dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: structure-lint
+        run: bash .claude/scripts/structure-lint.sh
+
+  tests:
+    runs-on: lunarops-dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run script tests
+        run: |
+          bash .claude/tests/tempo-write.test.sh
+          bash .claude/tests/tempo-sync.test.sh
+
+  advisory-path-report:
+    # Non-blocking: warn when a push to main touches curated paths.
+    # Hard enforcement lands in Phase 4.
+    if: github.event_name == 'push'
+    runs-on: lunarops-dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: report curated changes (advisory)
+        env:
+          HEAD_SHA: ${{ github.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          head="$HEAD_SHA"
+          base="$BEFORE_SHA"
+          if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            base="$(git rev-list --max-parents=0 "$head" | tail -1)"
+          fi
+          git diff --name-only "$base" "$head" | while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if [ "$(bash .claude/scripts/path-class.sh "$f")" = "curated" ]; then
+              echo "::warning file=$f::curated path changed (advisory; PR review recommended — hard gate in Phase 4)"
+            fi
+          done
+          echo "advisory report complete"

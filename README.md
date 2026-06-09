@@ -1,31 +1,30 @@
 # tempo
 
-A shared **Slow Productivity** vault for lunarops — agents and humans together. It's the
+A shared **Slow Productivity** vault — agents and humans together. It's the
 team's *curated shared mind*: durable decisions, project status, and knowledge, navigable in
-[Obsidian](https://obsidian.md) and on GitHub, and read/written by agents from the Dark Factory.
+[Obsidian](https://obsidian.md) and on GitHub, and read/written by agents from a Software Factory.
 
 **Core idea:** do fewer things, at a natural pace, with high quality. tempo records and plans
-the work; `agent-os` (the Dark Factory) executes it. tempo *complements* the raw agent memory
+the work; an agent control plane (a "Software Factory") executes it. tempo *complements* the raw agent memory
 (claude-mem, per-project `MEMORY.md`, handoffs) — it does not replace it.
 
 > **This is a GitHub template repository.** Click **“Use this template” → Create a new
 > repository** to start a fresh vault with this structure and tooling, then finish the setup
-> below. Derived from [`lunarops/tempo`](https://github.com/lunarops/tempo).
+> below. Originally developed by the lunarops team.
 
 ## Using this template
 
 A repo created from a template gets the **files only** — not branch protection, Actions
 settings, or CODEOWNERS reviewers. After you create your repo:
 
-1. **Set reviewers** in `.github/CODEOWNERS` (currently `@dalekurt`).
+1. **Set reviewers** in `.github/CODEOWNERS` (it ships commented out — uncomment and add your reviewer(s)).
 2. **Start the quarter:** copy `Quarterly TEMPLATE.md` → `Quarterly <YEAR> <Q>.md` and fill in the
    Team WIP Limit + Daily Themes (the daily/weekly skills read these).
 3. **Register agents** (optional): add notes under `Agents/` from `Templates/Agent.md`; map each
    identity to its log path (`agent:<name>` → `Logs/agents/<name>/`).
-4. **Protect `main`:** require the `structure` and `tests` checks (they run on the internal
-   `lunarops-dev` runner — if your repo is outside the lunarops org, change `runs-on:` in
-   `.github/workflows/lint.yml` to `ubuntu-latest`). Keep PR-review requirements off so agents
-   can append directly.
+4. **Protect `main`:** require the `structure` and `tests` checks (they run on GitHub-hosted
+   `ubuntu-latest`; switch `runs-on:` in `.github/workflows/lint.yml` to a self-hosted runner if
+   you have one). Keep PR-review requirements off so agents can append directly.
 5. **Make it yours:** edit this README's intro and `Tempo.md` for your team.
 
 The scaffold passes `.claude/scripts/structure-lint.sh` and the test suite out of the box. The
@@ -33,9 +32,9 @@ rest of this README is the day-to-day guide.
 
 ## Quick start (humans)
 
-1. Clone (this repo IS the real remote — keep it):
+1. Clone the repository you created from this template:
    ```bash
-   git clone https://github.com/lunarops/tempo.git
+   git clone https://github.com/<your-org>/<your-vault>.git
    ```
 2. Open the folder as an Obsidian vault.
 3. Read [Tempo.md](Tempo.md) for the full system. New work is captured in `Inbox/`, planned
@@ -89,12 +88,12 @@ Unsure which a path is? Run `.claude/scripts/path-class.sh <path>`. Full contrac
 Quarterly (team plan) → Weekly (Reviews/) → Daily (Logs/humans/<you>/)
 ```
 
-Do fewer things, at a natural pace, with quality. tempo is private — but still keep secrets out:
-link to the secret store instead of pasting credentials.
+Do fewer things, at a natural pace, with quality. Keep secrets out of the vault — link to your
+secret store instead of pasting credentials.
 
 ## Quick start (agents)
 
-Clone `lunarops/tempo` into your workspace (like a Dark Factory target). Append operational
+Clone your vault repo into your workspace (like a Software Factory target). Append operational
 notes (`Logs/`, `Decisions/`, `Inbox/`) directly; propose curated changes (`Goals/`,
 `Projects/`, `Knowledge/`, `Reviews/`) via PR. Always set `author:` in frontmatter. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the write-discipline contract.
@@ -105,3 +104,27 @@ notes (`Logs/`, `Decisions/`, `Inbox/`) directly; propose curated changes (`Goal
 - **CLAUDE.md** — operating instructions for agents
 - **Templates/** — note templates
 - **.claude/** — skills (`/daily-plan`, `/weekly-review`, `/capture-decision`, `/capture-knowledge`, `/promote`), helper scripts (path classifier, structure linter, sync + write contract), and tests
+
+## Contributing to this template
+
+Improvements to the scaffold, skills, scripts, or CI are welcome.
+
+1. Fork or branch, then make your change.
+2. Run the checks locally:
+   ```bash
+   bash .claude/scripts/structure-lint.sh
+   bash .claude/tests/tempo-write.test.sh
+   bash .claude/tests/tempo-sync.test.sh
+   ```
+3. Open a PR — the `structure` and `tests` checks must pass before merge.
+
+**Cutting a release:** push a semver tag and the `release` workflow publishes a GitHub Release
+with auto-generated notes:
+
+```bash
+git tag -a v1.1.0 -m "v1.1.0" && git push origin v1.1.0
+```
+
+> The root **[CONTRIBUTING.md](CONTRIBUTING.md)** is a different document: it's the *vault*
+> write-discipline contract (append vs. curated) inherited by repos created **from** this
+> template — not a guide to changing the template itself.

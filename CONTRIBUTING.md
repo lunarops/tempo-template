@@ -1,6 +1,6 @@
 # Contributing to tempo
 
-tempo is operated by humans (Obsidian/GitHub) and agents (Dark Factory). The write model keeps
+tempo is operated by humans (Obsidian/GitHub) and agents (Software Factory). The write model keeps
 many concurrent actors from clobbering each other while keeping the vault curated.
 
 ## Write discipline (the contract)
@@ -24,7 +24,7 @@ registered in `Agents/`.
 
 ## Agent clone-and-write contract
 
-Agents (e.g. the `builder` running in the Dark Factory) reach tempo the same way humans do, via
+Agents (e.g. the `builder` running in the Software Factory) reach tempo the same way humans do, via
 two helper scripts — the portable interface, usable from any working directory:
 
 1. **Sync** — `bash .claude/scripts/tempo-sync.sh --dir "$TEMPO_DIR"` clones tempo if absent,

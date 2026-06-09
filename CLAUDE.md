@@ -21,7 +21,7 @@ durable; don't dump raw memory here. Celebrate declining/deferring as much as ac
 6. **Identity ↔ path.** `agent:dispatcher` logs to `Logs/agents/dispatcher/…`.
 7. **People & Agents records.** When a person/agent is referenced, ensure a record exists
    (`Resources/People/` or `Agents/`). Never guess names, roles, or teams.
-8. **Knowledge links out.** Link to `engineering-playbook`; never duplicate it.
+8. **Knowledge links out.** Link to your engineering handbook; never duplicate it.
 9. **Git after changes.** Stage specific files (never `git add -A`); commit with a clear message.
 10. **Ask, don't assume** when disposition is unclear.
 

@@ -1,17 +1,20 @@
-# Curated paths — review requested on PRs.
-# Append paths (Logs/ Decisions/ Inbox/ Runs/) have NO owner by design.
-/Goals/           @dalekurt
-/Projects/        @dalekurt
-/Knowledge/       @dalekurt
-/Reviews/         @dalekurt
-/Areas/           @dalekurt
-/Agents/          @dalekurt
-/Templates/       @dalekurt
-/Resources/       @dalekurt
-/Tempo.md         @dalekurt
-/README.md        @dalekurt
-/CLAUDE.md        @dalekurt
-/CONTRIBUTING.md  @dalekurt
-/Quarterly*.md    @dalekurt
-/.github/         @dalekurt
-/.claude/         @dalekurt
+# CODEOWNERS — request review on curated paths.
+#
+# Replace OWNER with your reviewer(s) — e.g. @your-org/maintainers or @your-handle —
+# then UNCOMMENT the lines below. Append paths (Logs/ Decisions/ Inbox/ Runs/) are
+# intentionally left unowned so agents can append without review.
+#
+# /Goals/           @OWNER
+# /Projects/        @OWNER
+# /Knowledge/       @OWNER
+# /Reviews/         @OWNER
+# /Areas/           @OWNER
+# /Agents/          @OWNER
+# /Templates/       @OWNER
+# /Tempo.md         @OWNER
+# /README.md        @OWNER
+# /CLAUDE.md        @OWNER
+# /CONTRIBUTING.md  @OWNER
+# /Quarterly*.md    @OWNER
+# /.github/         @OWNER
+# /.claude/         @OWNER

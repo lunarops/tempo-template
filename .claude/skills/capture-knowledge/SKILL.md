@@ -17,5 +17,5 @@ $ARGUMENTS
 1. Ask the subtype: **system** (`Knowledge/Systems/`), **runbook** (`Knowledge/Runbooks/`), or **learning** (`Knowledge/Learnings/`).
 2. Create `{subtype-dir}/{title}.md` from `Templates/Knowledge Note.md`.
 3. Set frontmatter: `author`, `created`, `freshness` (today), `system` (if applicable), `provenance` (where this came from), `links`.
-4. Write a 2-3 sentence **Summary** + **Details**. In **See also**, link OUT to `engineering-playbook`; never duplicate it.
+4. Write a 2-3 sentence **Summary** + **Details**. In **See also**, link OUT to your engineering handbook; never duplicate it.
 5. `Knowledge/` is **curated** (`.claude/scripts/path-class.sh` → `curated`): create a branch, commit, and open a PR. CODEOWNERS requests review.

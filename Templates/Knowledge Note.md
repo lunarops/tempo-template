@@ -16,4 +16,4 @@ links:
 ## Details
 
 ## See also
-<!-- Related Knowledge / Decisions / Projects. Link OUT to engineering-playbook; don't duplicate. -->
+<!-- Related Knowledge / Decisions / Projects. Link OUT to your engineering handbook; don't duplicate. -->

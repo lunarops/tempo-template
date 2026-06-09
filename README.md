@@ -22,9 +22,10 @@ settings, or CODEOWNERS reviewers. After you create your repo:
    Team WIP Limit + Daily Themes (the daily/weekly skills read these).
 3. **Register agents** (optional): add notes under `Agents/` from `Templates/Agent.md`; map each
    identity to its log path (`agent:<name>` → `Logs/agents/<name>/`).
-4. **Protect `main`:** require the `structure` and `tests` checks (they run on GitHub-hosted
-   `ubuntu-latest`; switch `runs-on:` in `.github/workflows/lint.yml` to a self-hosted runner if
-   you have one). Keep PR-review requirements off so agents can append directly.
+4. **Protect `main`:** require the `structure` and `tests` checks (they run on the internal
+   `lunarops-dev` runner — if your repo is outside the lunarops org, switch `runs-on:` in
+   `.github/workflows/lint.yml` and `release.yml` to `ubuntu-latest`). Keep PR-review
+   requirements off so agents can append directly.
 5. **Make it yours:** edit this README's intro and `Tempo.md` for your team.
 
 The scaffold passes `.claude/scripts/structure-lint.sh` and the test suite out of the box. The

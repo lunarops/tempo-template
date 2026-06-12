@@ -14,7 +14,8 @@ created: {{date:YYYY-MM-DD}}
 
 ## Summary
 
-{2-3 sentence overview}
+{A thorough overview — the core thesis, the key points, and why it matters to us. Go beyond a
+2-3 sentence blurb: several sentences up to a couple of short paragraphs.}
 
 ## Key Quotes
 
@@ -24,3 +25,11 @@ created: {{date:YYYY-MM-DD}}
 ## Notes
 
 {Observations, how this applies to your work}
+
+## Article
+
+<!-- Offline snapshot of the source as of {Captured}; the URL above is the source of record.
+     Captured via automated fetch — faithful readable markdown, not byte-for-byte; verify against source.
+     For product/landing pages with no single article, write: N/A — <page type>. -->
+
+{full archived text}
